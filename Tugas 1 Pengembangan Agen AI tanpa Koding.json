@@ -1,0 +1,115 @@
+{
+  "name": "Tugas 1 Pengembangan Agen AI tanpa Koding",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Halo! Saya chatbot matematika.\nSilakan ajukan pertanyaan matematika Anda.",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        0,
+        0
+      ],
+      "id": "488b9951-3ff2-4a3e-a36a-d0fe34a8c2ad",
+      "name": "When chat message received",
+      "webhookId": "f0abbb35-0a3c-437a-be95-1cf96fc83732"
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "Kamu adalah chatbot asisten pembelajaran matematika.\nJawablah pertanyaan pengguna dengan bahasa yang mudah dipahami, singkat, jelas, dan berikan langkah pengerjaan jika ada soal matematika."
+        }
+      },
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        208,
+        0
+      ],
+      "id": "7a105d30-7af6-4ccb-a420-7a81324fa3e9",
+      "name": "AI Agent"
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {}
+      },
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        80,
+        208
+      ],
+      "id": "0bd67ded-7481-4c84-9cbb-c65917350c54",
+      "name": "Google Gemini Chat Model",
+      "credentials": {
+        "googlePalmApi": {
+          "id": "DlcnEBEUT9pDv69P",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {},
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.3,
+      "position": [
+        224,
+        208
+      ],
+      "id": "c58f341a-ad16-4add-b775-f676218c965c",
+      "name": "Simple Memory"
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "When chat message received": {
+      "main": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Chat Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Simple Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "568f1a08-d7cf-4f39-aa6b-fdaf1beb8224",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "34d1f6abd1658cb9e8feb188d0fc4dd68644f97a29ed0d5121d40237b8ff995a"
+  },
+  "id": "LZ7zTKPx6iEvs3lj",
+  "tags": []
+}
